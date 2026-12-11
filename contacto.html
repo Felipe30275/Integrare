@@ -47,15 +47,24 @@
       <a class="ccard" href="mailto:consultas@integrare.com.uy"><span>Email</span><b>consultas@integrare.com.uy</b></a>
       <div class="ccard"><span>Horario</span><b>Lunes a viernes, 8:00 a 19:00 h</b></div>
     </div>
-    <form class="form reveal" id="contact-form">
+    <form class="form reveal" id="contact-form" action="https://formsubmit.co/consultas@integrare.com.uy" method="POST">
       <h2>Hacé tu consulta</h2>
-      <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
+      <input type="hidden" name="_subject" value="Nueva consulta desde la web">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Nombre y apellido<input name="Nombre" required autocomplete="name"></label>
+      <div class="form-row">
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Teléfono<input name="Teléfono" type="tel" autocomplete="tel"></label>
+      </div>
       <label>Servicio
-        <select name="servicio"><option>Fisioterapia</option><option>Láser de alta intensidad</option><option>Ondas de choque</option><option>Evaluación de la pisada</option><option>Nutrición</option><option>Otro</option></select>
+        <select name="Servicio"><option>Fisioterapia</option><option>Láser de alta intensidad</option><option>Ondas de choque</option><option>Evaluación de la pisada</option><option>Nutrición</option><option>Otro</option></select>
       </label>
-      <label>Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
-      <button class="btn" type="submit">Enviar por WhatsApp</button>
-      <p class="muted small">Se abre WhatsApp con tu mensaje listo para enviar.</p>
+      <label>Mensaje<textarea name="Mensaje" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Enviar consulta</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="muted small">¿Preferís WhatsApp? <a href="https://wa.me/59899843591" target="_blank" rel="noopener">Escribinos al 099 843 591</a>.</p>
     </form>
   </div>
 </section>

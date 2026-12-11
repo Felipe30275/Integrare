@@ -32,12 +32,26 @@
     els.forEach(function (el) { io.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('in'); }); }
 
-  // Contact form -> WhatsApp
+  // Contact form -> email (FormSubmit)
   var form = document.getElementById('contact-form');
   if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var f = new FormData(form);
-    var msg = 'Hola, soy ' + f.get('nombre') + '. Consulta sobre ' + f.get('servicio') + ':\n' + f.get('mensaje');
-    window.open('https://wa.me/59899843591?text=' + encodeURIComponent(msg), '_blank');
+    var status = form.querySelector('.form-status');
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    status.className = 'form-status'; status.textContent = '';
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) === 'false') throw d; }); })
+      .then(function () {
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = '¡Gracias! Recibimos tu consulta y te respondemos dentro de las 24 horas hábiles.';
+      })
+      .catch(function () {
+        status.className = 'form-status err';
+        status.textContent = 'No pudimos enviar el mensaje. Probá de nuevo o escribinos por WhatsApp al 099 843 591.';
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Enviar consulta'; });
   });
 })();

@@ -195,3 +195,11 @@ a.ccard:hover{background:#F0E4F4}
 .page-hero.photo .lead{color:rgba(255,255,255,.9)}
 .page-hero.photo .tabs a{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
 .page-hero.photo .tabs a:hover{background:#fff;color:var(--purple);border-color:#fff}
+/* contact form */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:560px){.form-row{grid-template-columns:1fr}}
+.form-status{margin:0;font-weight:700;font-size:.95rem}
+.form-status.ok{color:#1d7a46}
+.form-status.err{color:#b3261e}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
